@@ -42,7 +42,7 @@
             { "@type": "Question", "name": "Is PixelFlex free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. PixelFlex is completely free, with no sign-up, watermarks or daily limits." } },
             { "@type": "Question", "name": "Are my images uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. All conversion happens locally in your browser using the Canvas API, so your files never leave your device." } },
             { "@type": "Question", "name": "Which image formats can I convert to?", "acceptedAnswer": { "@type": "Answer", "text": "You can export to WEBP, JPEG, PNG, GIF, SVG and PDF, one at a time or as a batch." } },
-            { "@type": "Question", "name": "Can I paste or drag images into PixelFlex?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drag and drop files onto the drop zone, press Ctrl+V (Cmd+V on Mac) to paste a copied image, or use the Paste button. Each card also has a Copy Image button." } },
+            { "@type": "Question", "name": "Can I paste or drag images into PixelFlex?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drag and drop files onto the drop zone, press Ctrl+V (Cmd+V on Mac) to paste a copied image, or right-click the drop zone and choose Paste Image. Each card also has a Copy Image button." } },
             { "@type": "Question", "name": "Does the quality slider affect every format?", "acceptedAnswer": { "@type": "Answer", "text": "The quality controller applies to lossy outputs such as WEBP, JPEG and PDF. PNG is lossless, and SVG export wraps your image inside an SVG container rather than tracing it into vectors." } }
           ]
         }
@@ -73,6 +73,15 @@
     <div id="topProgressBarContainer"><div id="topProgressBar"></div></div>
     <div id="toast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-[1100] bg-slate-900 text-white text-sm px-5 py-2.5 rounded-lg shadow-xl"></div>
  
+    <div id="ctxMenu" role="menu" aria-label="Image actions" class="hidden fixed z-[1200] w-60 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 text-sm text-slate-700">
+        <button type="button" role="menuitem" data-action="paste" class="w-full flex justify-between items-center px-4 py-2 hover:bg-blue-50 hover:text-blue-600 focus:bg-blue-50 focus:outline-none">Paste Image <span class="text-xs text-slate-400">Ctrl+V</span></button>
+        <button type="button" role="menuitem" data-action="browse" class="w-full flex justify-between items-center px-4 py-2 hover:bg-blue-50 hover:text-blue-600 focus:bg-blue-50 focus:outline-none">Browse Files</button>
+        <button type="button" role="menuitem" data-action="copy" class="w-full flex justify-between items-center px-4 py-2 hover:bg-blue-50 hover:text-blue-600 focus:bg-blue-50 focus:outline-none">Copy Last Image</button>
+        <div class="my-1.5 border-t border-slate-100" role="separator"></div>
+        <button type="button" role="menuitem" data-action="process" class="w-full flex justify-between items-center px-4 py-2 hover:bg-blue-50 hover:text-blue-600 focus:bg-blue-50 focus:outline-none">Process All</button>
+        <button type="button" role="menuitem" data-action="clear" class="w-full flex justify-between items-center px-4 py-2 text-red-600 hover:bg-red-50 focus:bg-red-50 focus:outline-none">Clear All</button>
+    </div>
+ 
     <div class="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <header class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center mb-6 sm:mb-8">
             <div>
@@ -100,7 +109,6 @@
                         <option value="4">4</option>
                     </select>
                 </div>
-                <button id="pasteBtn" type="button" class="flex-1 sm:flex-none bg-white hover:bg-slate-50 text-slate-700 font-bold py-2.5 px-5 rounded-lg border border-slate-200 transition-all active:scale-95">Paste Image</button>
                 <button id="convertAllBtn" type="button" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-8 rounded-lg transition-all shadow-lg shadow-blue-200 active:scale-95">Process All</button>
             </section>
  
@@ -111,6 +119,7 @@
                 </div>
                 <h2 class="text-lg font-semibold text-slate-700">Drag &amp; Drop Images Here</h2>
                 <p class="text-slate-400 text-sm mt-1">or click to browse, or press <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-xs">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-xs">V</kbd> to paste</p>
+                <p class="text-slate-400 text-sm mt-1">Right-click here for paste, copy and more</p>
                 <p class="text-slate-400 text-sm mt-1">Files are processed 100% locally in your browser</p>
             </section>
  
@@ -150,7 +159,7 @@
                         <details class="bg-white rounded-xl border border-slate-200 p-5"><summary class="flex justify-between items-center font-semibold text-slate-800">Is PixelFlex free to use?<span class="chev transition-transform text-slate-400" aria-hidden="true">&#9660;</span></summary><p class="mt-3 text-sm text-slate-600">Yes. It is completely free, with no sign-up, watermarks or daily limits.</p></details>
                         <details class="bg-white rounded-xl border border-slate-200 p-5"><summary class="flex justify-between items-center font-semibold text-slate-800">Are my images uploaded to a server?<span class="chev transition-transform text-slate-400" aria-hidden="true">&#9660;</span></summary><p class="mt-3 text-sm text-slate-600">No. All conversion happens locally in your browser, so your files never leave your device.</p></details>
                         <details class="bg-white rounded-xl border border-slate-200 p-5"><summary class="flex justify-between items-center font-semibold text-slate-800">Which image formats can I convert to?<span class="chev transition-transform text-slate-400" aria-hidden="true">&#9660;</span></summary><p class="mt-3 text-sm text-slate-600">You can export to WEBP, JPEG, PNG, GIF, SVG and PDF, individually or as a batch.</p></details>
-                        <details class="bg-white rounded-xl border border-slate-200 p-5"><summary class="flex justify-between items-center font-semibold text-slate-800">Can I paste or drag images into PixelFlex?<span class="chev transition-transform text-slate-400" aria-hidden="true">&#9660;</span></summary><p class="mt-3 text-sm text-slate-600">Yes. Drop files on the drop zone, press Ctrl+V (Cmd+V on Mac), or use the Paste Image button. Each card also has a Copy Image button.</p></details>
+                        <details class="bg-white rounded-xl border border-slate-200 p-5"><summary class="flex justify-between items-center font-semibold text-slate-800">Can I paste or drag images into PixelFlex?<span class="chev transition-transform text-slate-400" aria-hidden="true">&#9660;</span></summary><p class="mt-3 text-sm text-slate-600">Yes. Drop files on the drop zone, press Ctrl+V (Cmd+V on Mac), or right-click the drop zone and choose Paste Image. Each card also has a Copy Image button.</p></details>
                         <details class="bg-white rounded-xl border border-slate-200 p-5"><summary class="flex justify-between items-center font-semibold text-slate-800">Does the quality slider affect every format?<span class="chev transition-transform text-slate-400" aria-hidden="true">&#9660;</span></summary><p class="mt-3 text-sm text-slate-600">It applies to lossy outputs such as WEBP, JPEG and PDF. PNG is lossless, and SVG export wraps your image in an SVG container rather than tracing it into vectors.</p></details>
                     </div>
                 </section>
@@ -252,7 +261,50 @@
             if (files.length) { handleFiles(files); showToast(`Pasted ${files.length} image${files.length > 1 ? 's' : ''}`); }
         });
  
-        $('pasteBtn').onclick = async () => {
+        /* ---------- Right-click context menu (drop zone) ---------- */
+        const ctxMenu = $('ctxMenu');
+        const hideMenu = () => ctxMenu.classList.add('hidden');
+ 
+        const menuActions = {
+            paste: () => pasteFromClipboard(),
+            browse: () => fileInput.click(),
+            copy: () => uploadedFiles.length
+                ? copyImage(uploadedFiles[uploadedFiles.length - 1].id)
+                : showToast('No images to copy yet'),
+            process: () => convertAllBtn.click(),
+            clear: () => {
+                uploadedFiles.forEach((f) => f.blobs.webp && URL.revokeObjectURL(f.blobs.webp));
+                uploadedFiles = [];
+                renderGallery();
+                bottomBatchBar.classList.remove('show');
+                showToast('All images cleared');
+            }
+        };
+ 
+        dropZone.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            ctxMenu.classList.remove('hidden');
+            const x = Math.max(8, Math.min(e.clientX, window.innerWidth - ctxMenu.offsetWidth - 8));
+            const y = Math.max(8, Math.min(e.clientY, window.innerHeight - ctxMenu.offsetHeight - 8));
+            ctxMenu.style.left = `${x}px`;
+            ctxMenu.style.top = `${y}px`;
+            ctxMenu.querySelector('button').focus();
+        });
+ 
+        ctxMenu.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            hideMenu();
+            menuActions[btn.dataset.action]();
+        });
+        ctxMenu.addEventListener('contextmenu', (e) => e.preventDefault());
+ 
+        document.addEventListener('click', hideMenu);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideMenu(); });
+        window.addEventListener('scroll', hideMenu, { passive: true });
+        window.addEventListener('resize', hideMenu);
+ 
+        async function pasteFromClipboard() {
             try {
                 const items = await navigator.clipboard.read();
                 const files = [];
@@ -265,7 +317,7 @@
             } catch {
                 showToast('Clipboard blocked. Press Ctrl+V instead');
             }
-        };
+        }
  
         async function handleFiles(files) {
             const list = Array.from(files).filter((f) => f.type.startsWith('image/'));
